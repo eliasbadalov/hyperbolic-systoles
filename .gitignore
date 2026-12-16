@@ -1,0 +1,5 @@
+/lean/.lake/
+/lean/replay-37/
+__pycache__/
+.DS_Store
+Thumbs.db

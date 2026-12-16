@@ -1,0 +1,103 @@
+EveryGenus37.every_genus : Target
+theorem EveryGenus37.every_genus : Target :=
+target_of_sewing fun {p q r} {L} => slit_sewing
+def EveryGenus37.Target : Prop :=
+∃ g₀, ∀ (g : ℤ), max 2 ↑g₀ ≤ g → ∃ X, Density.sys X > (4 / 3 + 37 / 10000) * Real.log ↑g
+structure Density.Surface (g : ℕ) : Type
+number of parameters: 1
+fields:
+  Density.Surface.Γ : Subgroup SL(2, ℝ)
+  Density.Surface.discrete : IsDiscrete ↑self.Γ
+  Density.Surface.free : ∀ (γ : ↥self.Γ) (z : ℍ), γ • z = z → γ = 1
+  Density.Surface.compact : IsCompact Set.univ
+  Density.Surface.connected : ConnectedSpace (MulAction.orbitRel.Quotient ↥self.Γ ℍ)
+  Density.Surface.marking : ↥self.Γ ≃* Density.SurfaceGroup g
+constructor:
+  Density.Surface.mk {g : ℕ} (Γ : Subgroup SL(2, ℝ)) (discrete : IsDiscrete ↑Γ)
+    (free : ∀ (γ : ↥Γ) (z : ℍ), γ • z = z → γ = 1) (compact : IsCompact Set.univ)
+    (connected : ConnectedSpace (MulAction.orbitRel.Quotient ↥Γ ℍ)) (marking : ↥Γ ≃* Density.SurfaceGroup g) :
+    Density.Surface g
+def Density.sys : {g : ℕ} → Density.Surface g → ℝ :=
+fun {g} X => sInf (Density.displacements X)
+def Density.displacements : {g : ℕ} → Density.Surface g → Set ℝ :=
+fun {g} X => {t | ∃ γ, γ ≠ 1 ∧ ∃ z, t = dist z (γ • z)}
+@[reducible] def Density.SurfaceGroup : ℕ → Type :=
+fun g => PresentedGroup {Density.relator g}
+@[reducible] def Density.Handle : ℕ → Type :=
+fun g => Fin g × Bool
+def Density.relator : (g : ℕ) → FreeGroup (Density.Handle g) :=
+fun g => (List.ofFn fun i => ⁅FreeGroup.of (i, false), FreeGroup.of (i, true)⁆).prod
+@[reducible] def commutatorElement.{u_1} : {G : Type u_1} → [Group G] → Bracket G G :=
+fun {G} [Group G] => { bracket := fun g₁ g₂ => g₁ * g₂ * g₁⁻¹ * g₂⁻¹ }
+def PresentedGroup.{u_1} : {α : Type u_1} → Set (FreeGroup α) → Type u_1 :=
+fun {α} rels => FreeGroup α ⧸ Subgroup.normalClosure rels
+@[reducible] def MulAction.orbitRel.Quotient.{u_1, u_2} : (G : Type u_1) →
+  (α : Type u_2) → [inst : Group G] → [MulAction G α] → Type u_2 :=
+fun G α [Group G] [MulAction G α] => Quotient (MulAction.orbitRel G α)
+EveryGenus37.Audit.integer_readback :
+  Target = ∃ g₀, ∀ (g : ℤ), max 2 ↑g₀ ≤ g → ∃ X, Density.sys X > (4 / 3 + 37 / 10000) * Real.log ↑g
+EveryGenus37.Audit.metric_readback (z w : ℍ) : dist z w = 2 * Real.arsinh (dist ↑z ↑w / (2 * √(z.im * w.im)))
+EveryGenus37.Audit.action_readback (γ : SL(2, ℝ)) (z : ℍ) :
+  ↑(γ • z) = (↑(↑γ 0 0) * ↑z + ↑(↑γ 0 1)) / (↑(↑γ 1 0) * ↑z + ↑(↑γ 1 1))
+EveryGenus37.Audit.expanded_readback :
+  Target ↔
+    ∃ g₀,
+      ∀ (g : ℤ),
+        max 2 ↑g₀ ≤ g →
+          ∃ n,
+            ↑n = g ∧
+              2 ≤ n ∧
+                ∃ Γ,
+                  IsDiscrete ↑Γ ∧
+                    ProperlyDiscontinuousSMul ↥Γ ℍ ∧
+                      (∀ (γ : ↥Γ), Isometry fun z => γ • z) ∧
+                        (∀ (γ : ↥Γ) (z : ℍ), γ • z = z → γ = 1) ∧
+                          (∃ γ, γ ≠ 1) ∧
+                            IsCompact Set.univ ∧
+                              ConnectedSpace (MulAction.orbitRel.Quotient ↥Γ ℍ) ∧
+                                Nonempty
+                                    (↥Γ ≃*
+                                      PresentedGroup
+                                        {(List.ofFn fun i =>
+                                              FreeGroup.of (i, false) * FreeGroup.of (i, true) *
+                                                  (FreeGroup.of (i, false))⁻¹ *
+                                                (FreeGroup.of (i, true))⁻¹).prod}) ∧
+                                  sInf {t | ∃ γ, γ ≠ 1 ∧ ∃ z, t = dist z (γ • z)} > (4 / 3 + 37 / 10000) * Real.log ↑g
+EveryGenus37.Audit.integer_every_genus :
+  ∃ g₀, ∀ (g : ℤ), max 2 ↑g₀ ≤ g → ∃ X, Density.sys X > (4 / 3 + 37 / 10000) * Real.log ↑g
+EveryGenus37.Audit.marked_quotient_every_genus :
+  ∃ g₀,
+    ∀ (g : ℤ),
+      max 2 ↑g₀ ≤ g →
+        ∃ n,
+          ↑n = g ∧
+            2 ≤ n ∧
+              ∃ Γ,
+                IsDiscrete ↑Γ ∧
+                  ProperlyDiscontinuousSMul ↥Γ ℍ ∧
+                    (∀ (γ : ↥Γ), Isometry fun z => γ • z) ∧
+                      (∀ (γ : ↥Γ) (z : ℍ), γ • z = z → γ = 1) ∧
+                        (∃ γ, γ ≠ 1) ∧
+                          IsCompact Set.univ ∧
+                            ConnectedSpace (MulAction.orbitRel.Quotient ↥Γ ℍ) ∧
+                              Nonempty
+                                  (↥Γ ≃*
+                                    PresentedGroup
+                                      {(List.ofFn fun i =>
+                                            FreeGroup.of (i, false) * FreeGroup.of (i, true) *
+                                                (FreeGroup.of (i, false))⁻¹ *
+                                              (FreeGroup.of (i, true))⁻¹).prod}) ∧
+                                sInf {t | ∃ γ, γ ≠ 1 ∧ ∃ z, t = dist z (γ • z)} > (4 / 3 + 37 / 10000) * Real.log ↑g
+'EveryGenus37.every_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryGenus37.Target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.Surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.sys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.displacements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.SurfaceGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Density.relator' depends on axioms: [propext, Quot.sound]
+'EveryGenus37.Audit.integer_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryGenus37.Audit.metric_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryGenus37.Audit.action_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryGenus37.Audit.expanded_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryGenus37.Audit.integer_every_genus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EveryGenus37.Audit.marked_quotient_every_genus' depends on axioms: [propext, Classical.choice, Quot.sound]

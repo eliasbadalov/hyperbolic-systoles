@@ -1,0 +1,62 @@
+{
+  "completed": "2026-12-16T11:55:26-0500",
+  "version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "manifest": "0fff719ce0bb85f6c4d7116f8aada490006292b4fcb38f8e8fab147592f237f2",
+  "modules": 1409,
+  "ledger": "948ac4d10820f095fc754a9e32dc2b69454ac4080ed6b289e9bffc6f66a6e54d",
+  "axioms": [
+    [
+      "EveryGenus37.every_genus",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "EveryGenus37.Target",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "Density.Surface",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "Density.sys",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "Density.displacements",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "Density.SurfaceGroup",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "Density.relator",
+      "propext, Quot.sound"
+    ],
+    [
+      "EveryGenus37.Audit.integer_readback",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "EveryGenus37.Audit.metric_readback",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "EveryGenus37.Audit.action_readback",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "EveryGenus37.Audit.expanded_readback",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "EveryGenus37.Audit.integer_every_genus",
+      "propext, Classical.choice, Quot.sound"
+    ],
+    [
+      "EveryGenus37.Audit.marked_quotient_every_genus",
+      "propext, Classical.choice, Quot.sound"
+    ]
+  ],
+  "started_with_completed_modules": 0
+}

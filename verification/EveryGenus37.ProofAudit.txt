@@ -1,0 +1,3 @@
+Proof graph traversal reached 108476 constants. Standard axioms [Quot.sound,
+ Classical.choice,
+ propext]. No dependency on Density.density or Transfer.transfer.
